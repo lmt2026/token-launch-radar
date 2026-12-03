@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Token Launch Radar</h1>
+    <p class="tag">Pre-token DeFi protocols, ranked by what a token would be worth — and how to farm each one before it launches.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Views">
+  <button data-view="board" class="active">Board</button>
+  <button data-view="live">Already trading</button>
+  <button data-view="method">How it ranks</button>
+</nav>
+<main id="app" aria-busy="true"></main>
+<footer class="foot">
+  <p>Implied value is this radar's own claim, computed from the snapshot's figures — never a prediction that a token will launch, or when. A protocol "records no token" in DefiLlama's record; that is not proof it has none.</p>
+  <p id="src"></p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

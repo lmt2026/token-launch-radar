@@ -125,8 +125,32 @@ td .rank.top3 { background: var(--gold); color: #231a02; }
 details { margin-top: 6px; }
 details summary { cursor: pointer; color: var(--blue); padding: 6px 0; }
 details summary:hover { text-decoration: underline; }
+.strip { padding: 12px 28px 0; }
+.strip-line {
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--gold);
+  border-radius: 8px; padding: 9px 14px; margin-bottom: 8px; font-size: 13px; color: var(--text);
+}
+.strip-line.check { border-left-color: var(--teal); color: var(--muted); }
+.strip-line.check b { color: var(--text); }
+.tag {
+  display: inline-block; font-size: 11px; font-weight: 700; color: var(--muted);
+  background: #1c2a47; border-radius: 5px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px;
+}
+.tag.hot { color: #0b1220; background: var(--teal); }
+.tag.cold { color: #fff; background: #7a2e2e; }
+.tag.new { color: #231a02; background: var(--gold); }
+.verdict {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  border-radius: 5px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px;
+}
+.verdict.farm { color: #06281c; background: var(--teal); }
+.verdict.thin { color: var(--text); background: #2a3a5c; }
+.verdict.pricey { color: #fff; background: #7a2e2e; }
+.flags { margin: 0; padding-left: 22px; }
+.flags li { margin-bottom: 4px; color: #f4d488; }
 @media (max-width: 720px) {
   .top, main, .tabs, .foot { padding-left: 14px; padding-right: 14px; }
+  .strip { padding-left: 14px; padding-right: 14px; }
   .brand h1 { font-size: 23px; }
   .stat { min-width: 0; flex: 1 1 40%; }
   .filters input[type="search"] { min-width: 0; width: 100%; }

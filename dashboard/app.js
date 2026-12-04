@@ -172,7 +172,7 @@
     if (strip) {
       strip.innerHTML =
         '<div class="strip-line"><b>' + L.total + ' protocols accounted for:</b> ' + L.ranked + ' ranked · ' + L.live + ' already trading · ' + L.set_aside + ' set aside · ' + L.versioned + ' versioned pools. Nothing in the snapshot is left out — the ledger tab lists every one.</div>' +
-        '<div class="strip-line check">Model check: size curve fitted on ' + mc.value_fit.n_live + ' live tokens (R² ' + mc.value_fit.r2.toFixed(2) + ') — held-out miss ×' + mc.hash_split.miss_x + ' (hash) / ×' + mc.walk_forward.miss_x + ' (walk-forward) vs ×' + mc.hash_split.flat_miss_x + ' / ×' + mc.walk_forward.flat_miss_x + ' flat · 90% intervals cover ' + Math.round(mc.hash_split.coverage_90 * 100) + '% / ' + Math.round(mc.walk_forward.coverage_90 * 100) + '% held out · launch odds Brier ' + mc.odds_fit.brier_held_out + '.</div>';
+        '<div class="strip-line check">Model check: size curve beats the flat baseline on both held-out splits — miss ×' + mc.hash_split.miss_x + ' (hash) / ×' + mc.walk_forward.miss_x + ' (walk-forward) vs ×' + mc.hash_split.flat_miss_x + ' / ×' + mc.walk_forward.flat_miss_x + ' flat · 90% intervals cover ' + Math.round(mc.hash_split.coverage_90 * 100) + '% / ' + Math.round(mc.walk_forward.coverage_90 * 100) + '% held out · fitted on ' + mc.value_fit.n_live + ' live tokens (R² ' + mc.value_fit.r2.toFixed(2) + ', so the point is an order of magnitude, not a price) · launch odds Brier ' + mc.odds_fit.brier_held_out + '.</div>';
     }
   }
 
@@ -301,17 +301,18 @@
       '<div><b>' + r.confidence + '</b><span>peer confidence</span></div>' +
       '<div><b>$' + r.farm_total_usd.toFixed(2) + '</b><span>plan cost, ' + r.farm_hours + ' hours</span></div>' +
       '<div><b>1 in ' + r.break_even_one_in.toLocaleString('en-US') + '</b><span>break-even share of supply</span></div></div>' +
+      '<h3>Farm plan — what to do <button class="copybtn" id="copy-plan">Copy plan</button></h3><ol class="steps">' + steps + '</ol>' +
+      '<p class="note">This protocol records no token in the snapshot. That is the record, not proof it has none — and no farm plan can promise an airdrop. Never pay to claim, and never connect a wallet holding funds you cannot lose.</p>' +
       '<h3>How the value is built</h3>' +
       '<table class="model-table"><tbody>' +
       '<tr><td>Size curve — TVL ' + money(r.tvl_usd) + ' on the fitted curve log(mcap) = ' + D.model_check.value_fit.intercept.toFixed(2) + ' + ' + D.model_check.value_fit.slope.toFixed(2) + ' × log(TVL)</td><td>' + moneyFull(r.implied_value_usd) + '</td></tr>' +
       '<tr><td>90% interval — live tokens scatter widely around the curve (R² ' + D.model_check.value_fit.r2.toFixed(2) + '), so the point is an order of magnitude, not a price</td><td>' + money(r.value_low_usd) + ' – ' + money(r.value_high_usd) + '</td></tr>' +
+      '<tr><td>7-day growth — ' + (r.change_7d == null ? 'unreported' : (r.change_7d > 0 ? '+' : '') + r.change_7d.toFixed(1) + '%') + ' in 7 days; as a value term it won one held-out split and lost the other, so it stays out of the value and sets the momentum tag instead</td><td>' + esc(r.momentum) + '</td></tr>' +
       '<tr><td>Launch odds — ' + oddsPct(r.odds_2y) + ' in the next 2 years, from the age curve: older with no token means less likely soon</td><td>× ' + r.odds_2y.toFixed(2) + '</td></tr>' +
       '<tr><td><b>Expected value — implied × odds</b></td><td><b class="val">' + moneyFull(r.expected_value_usd) + '</b></td></tr>' +
       '<tr><td>Verdict — the plan breaks even at 1 in ' + r.break_even_one_in.toLocaleString('en-US') + ' of the supply, against the board\'s quartiles</td><td><span class="' + vcls + '">' + esc(r.verdict) + '</span></td></tr>' +
       '</tbody></table>' +
       flags + peers +
-      '<h3>Farm plan — what to do <button class="copybtn" id="copy-plan">Copy plan</button></h3><ol class="steps">' + steps + '</ol>' +
-      '<p class="note">This protocol records no token in the snapshot. That is the record, not proof it has none — and no farm plan can promise an airdrop. Never pay to claim, and never connect a wallet holding funds you cannot lose.</p>' +
       '</section>';
     document.getElementById('back').addEventListener('click', function () { setHash({ detail: null }); });
     var prevBtn = document.getElementById('prev');
